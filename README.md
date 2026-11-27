@@ -10,6 +10,7 @@ Automation using Playwright with JavaScript.
 | PlaywrightAPIAutomation | Lab 06 (API Automation) |
 | SyedMuhammadRayyan_23K-0624_AdactinAutomation | Assignment 03 (End to End Automation of Adactin Hotel App) |
 | PerformanceTesting | Assignment 04 (Performance Testing using Apache JMeter) |
+| AutomationFramework | Project (Playwright Automation Framework with UI, API, Docker and Jenkins) |
 
 ## Run
 
