@@ -105,7 +105,7 @@ docker run playwright-tests
 1. Install the Git, GitHub, Pipeline, HTML Publisher and Allure plugins in Jenkins.
 2. Add Allure Commandline in Manage Jenkins > Tools.
 3. Make sure `docker.exe` is on the Jenkins PATH (Manage Jenkins > System > Global properties).
-4. Create a Pipeline job with Pipeline script from SCM:
+4. Create a Pipeline job (`PlaywrightAutomationFramework`) with Pipeline script from SCM:
    - Repository URL: `https://github.com/Rayyan-624/SoftwareTesting.git`
    - Branch: `*/main`
    - Script Path: `AutomationFramework/Jenkinsfile`
