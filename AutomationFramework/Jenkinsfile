@@ -1,0 +1,64 @@
+pipeline {
+    agent any
+
+    triggers {
+        githubPush()
+        pollSCM('H/2 * * * *')
+    }
+
+    environment {
+        IMAGE_NAME = 'playwright-tests:jenkins-test'
+        CONTAINER_NAME = "playwright-tests-jenkins-${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('AutomationFramework') {
+                    bat 'docker build -t %IMAGE_NAME% .'
+                }
+            }
+        }
+
+        stage('Run UI and API Tests') {
+            steps {
+                dir('AutomationFramework') {
+                    bat 'docker run --name %CONTAINER_NAME% %IMAGE_NAME%'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            dir('AutomationFramework') {
+                bat '''
+                for %%d in (playwright-report allure-results screenshots logs test-results) do if exist %%d rmdir /s /q %%d
+                docker cp %CONTAINER_NAME%:/app/playwright-report ./playwright-report
+                docker cp %CONTAINER_NAME%:/app/allure-results ./allure-results
+                docker cp %CONTAINER_NAME%:/app/screenshots ./screenshots
+                docker cp %CONTAINER_NAME%:/app/logs ./logs
+                docker cp %CONTAINER_NAME%:/app/test-results ./test-results
+                docker rm %CONTAINER_NAME%
+                exit /b 0
+                '''
+                publishHTML(target: [
+                    reportDir: 'playwright-report',
+                    reportFiles: 'index.html',
+                    reportName: 'Playwright HTML Report',
+                    keepAll: true,
+                    alwaysLinkToLastBuild: true,
+                    allowMissing: true
+                ])
+                archiveArtifacts artifacts: 'screenshots/**, logs/**, test-results/**', allowEmptyArchive: true
+            }
+            allure includeProperties: false, results: [[path: 'AutomationFramework/allure-results']]
+        }
+    }
+}
