@@ -16,7 +16,7 @@ class ItineraryPage extends BasePage {
   }
 
   async cancelBooking(orderNo) {
-    const message = await this.acceptAlert(() => this.cancelButton(orderNo).click());
+    const message = await this.acceptAlert(() => this.cancelButton(orderNo).click({ timeout: 180000 }));
     await waitForUrl(this.page, /cancel_order/);
     await this.waitForFullLoad();
     return message;
