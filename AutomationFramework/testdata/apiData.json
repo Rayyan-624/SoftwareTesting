@@ -1,0 +1,37 @@
+{
+  "baseURL": "https://api-testing-postman.vercel.app/api/v1/users",
+  "endpoints": {
+    "register": "/register",
+    "login": "/login",
+    "currentUser": "/current-user",
+    "updateAccount": "/update-account",
+    "replaceAccount": "/replace-account",
+    "deleteAccount": "/delete-account",
+    "userByUsername": "/user/"
+  },
+  "user": {
+    "fullname": "Syed Muhammad Rayyan",
+    "password": "Rayyan@0624"
+  },
+  "updatePayload": {
+    "fullname": "Syed Muhammad Rayyan Updated"
+  },
+  "replacePayload": {
+    "fullname": "Syed Muhammad Rayyan Replaced"
+  },
+  "invalidLogin": {
+    "username": "invaliduser0624",
+    "password": "Wrong@0624"
+  },
+  "expected": {
+    "register": { "status": 201, "message": "User registered Successfully" },
+    "login": { "status": 200, "message": "User Logged in successfully" },
+    "currentUser": { "status": 200, "message": "Current user fetched successfully" },
+    "updateAccount": { "status": 200, "message": "User details updated successfully" },
+    "replaceAccount": { "status": 200, "message": "User details replaced successfully" },
+    "deleteAccount": { "status": 200, "message": "User account deleted successfully" },
+    "invalidLogin": { "status": 404, "message": "User does not Exists" }
+  },
+  "contentType": "application/json",
+  "maxResponseTime": 10000
+}
